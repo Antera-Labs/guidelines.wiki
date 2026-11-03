@@ -8,4 +8,4 @@ La arquitectura del sistema sigue un enfoque modular, multicapa y desacoplado, d
 
 ---
 
-[[← 1. Introducción](https://claude.ai/chat/1-Introduccion)](1-Introduccion) · [[Inicio](https://claude.ai/chat/Home)](Home) · [[3. Objetivos y Restricciones →](https://claude.ai/chat/3-Objetivos-y-Restricciones)](3-Objetivos-y-Restricciones)
+[← 1. Introducción](1-introduccion) · [Inicio](Home) · [3. Objetivos y Restricciones →](3-objetivos-y-restricciones)
