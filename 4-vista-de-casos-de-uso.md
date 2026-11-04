@@ -545,68 +545,69 @@ config:
 flowchart LR
   classDef base fill:#fff2cc,stroke:#d6b656,color:#111
   classDef inc fill:#d5e8d4,stroke:#82b366,color:#111
-  classDef ext fill:#fce4ec,stroke:#c2185b,color:#111
   classDef actor fill:none,stroke:none
   classDef aux fill:none,stroke:none
+
   A1["◯<br/>╱│╲<br/>╱ ╲<br/><b>Analista de Riesgo<br/>Crediticio</b>"]:::actor
+
   subgraph SYS["<b>CU-03 — Sistema de Evaluación y Cálculo del Score — Etapa 3: Evaluación y Cálculo del Score</b>"]
-    %% J*: puntos de paso invisibles para que los <<include>> entre casos base queden en la misma columna
+    %% Puntos auxiliares para conservar la secuencia entre los casos de uso base
     J1((" ")):::aux
     J2((" ")):::aux
-    J3((" ")):::aux
+
     U1(["<b>CU-3.1 Aplicar filtros de política</b>"]):::base
     U2(["<b>CU-3.2 Analizar capacidad de pago</b>"]):::base
-    U3(["<b>CU-3.3 Aplicar modelo de scoring</b>"]):::base
-    U4(["<b>CU-3.4 Segmentar riesgo crediticio</b>"]):::base
+    U3(["<b>CU-3.3 Segmentar riesgo crediticio</b>"]):::base
+
     U1S1(["Validación de edad y capacidad mínima"]):::inc
     U1S2(["Verificación de mora vigente"]):::inc
     U1S3(["Control de umbral de sobreendeudamiento"]):::inc
+
     U2S1(["Cálculo de ratio cuota / ingreso"]):::inc
     U2S2(["Evaluación de nivel de endeudamiento"]):::inc
     U2S3(["Determinación de flujo de caja disponible"]):::inc
-    U3S1(["Inferencia automática mediante LLM y RAG"]):::inc
-    U3S2(["Cálculo de probabilidad de default (PD)"]):::inc
-    U3S3(["Transformación a puntaje crediticio (Score)"]):::inc
-    U4S1(["Evaluación de puntos de corte (cut-offs)"]):::inc
-    U4S2(["Asignación a categoría de riesgo (A, B, C, D, E)"]):::inc
+
+    U3S1(["Evaluación de puntos de corte (cut-offs)"]):::inc
+    U3S2(["Asignación a categoría de riesgo (A, B, C, D, E)"]):::inc
   end
+
   M1["◯<br/>╱│╲<br/>╱ ╲<br/><b>Motor de Reglas y<br/>BD de Políticas</b>"]:::actor
   M2["◯<br/>╱│╲<br/>╱ ╲<br/><b>Motor Financiero y<br/>BD de Capacidad de Pago</b>"]:::actor
-  M3["◯<br/>╱│╲<br/>╱ ╲<br/><b>Motor de Scoring Automático<br/>(Modelo LLM y RAG)</b>"]:::actor
-  M4["◯<br/>╱│╲<br/>╱ ╲<br/><b>Motor de Segmentación y<br/>BD de Calificaciones de Riesgo</b>"]:::actor
-  A1 ---- U4
+  M3["◯<br/>╱│╲<br/>╱ ╲<br/><b>Motor de Segmentación y<br/>BD de Calificaciones de Riesgo</b>"]:::actor
+
+  A1 ---- U3
+
   J1 -.-|"<i>&lt;&lt;include&gt;&gt;</i>"| U1
   J1 -.-> U2
   J2 -.-|"<i>&lt;&lt;include&gt;&gt;</i>"| U2
   J2 -.-> U3
-  J3 -.-|"<i>&lt;&lt;include&gt;&gt;</i>"| U3
-  J3 -.-> U4
+
   U1 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U1S1
   U1 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U1S2
   U1 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U1S3
+
   U2 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U2S1
   U2 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U2S2
   U2 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U2S3
+
   U3 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U3S1
   U3 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U3S2
-  U3 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U3S3
-  U4 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U4S1
-  U4 -.->|"<i>&lt;&lt;include&gt;&gt;</i>"| U4S2
+
   U1S1 --- M1
   U1S2 --- M1
   U1S3 --- M1
+
   U2S1 --- M2
   U2S2 --- M2
   U2S3 --- M2
+
   U3S1 --- M3
   U3S2 --- M3
-  U3S3 --- M3
-  U4S1 --- M4
-  U4S2 --- M4
+
   linkStyle 0 stroke:#1d4ed8,stroke-width:1.5px
-  linkStyle 1,2,3,4,5,6 stroke:#b45309,stroke-width:1.5px
-  linkStyle 7,8,9,10,11,12,13,14,15,16,17 stroke:#2e7d32,stroke-width:1.5px
-  linkStyle 18,19,20,21,22,23,24,25,26,27,28 stroke:#b45309,stroke-width:1.5px
+  linkStyle 1,2,3,4 stroke:#b45309,stroke-width:1.5px
+  linkStyle 5,6,7,8,9,10,11,12 stroke:#2e7d32,stroke-width:1.5px
+  linkStyle 13,14,15,16,17,18,19,20 stroke:#b45309,stroke-width:1.5px
   style SYS fill:transparent,stroke:#64748b
 ```
 
@@ -616,18 +617,18 @@ flowchart LR
 | **Límite del Sistema** | CU-03 — Sistema de Evaluación y Cálculo del Score — Etapa 3: Evaluación y Cálculo del Score |
 | **Actor Principal** | AnalistaRiesgoCrediticio (Analista de Riesgo Crediticio — recibe y supervisa el resultado final calculado automáticamente por el sistema) |
 | **Actor Secundario / Motores del Sistema** | MotorReglasPoliticas (Motor de Reglas y BD de Políticas), MotorFinancieroCapacidad (Motor Financiero y BD de Capacidad de Pago), MotorScoringLLMRAG (Motor de Scoring Automático con LLM y RAG), MotorSegmentacionRiesgo (Motor de Segmentación y BD de Calificaciones de Riesgo) |
-| **Casos de Uso Base y Subcasos** | • CU-3.1 Aplicar filtros de política (Automático por el Sistema): «include» Validación de edad y capacidad mínima, «include» Verificación de mora vigente, «include» Control de umbral de sobreendeudamiento<br> • CU-3.2 Analizar capacidad de pago (Automático por el Sistema): «include» Cálculo de ratio cuota / ingreso, «include» Evaluación de nivel de endeudamiento, «include» Determinación de flujo de caja disponible<br> • CU-3.3 Aplicar modelo de scoring (Automático por el Sistema con LLM y RAG): «include» Inferencia automática mediante LLM y RAG, «include» Cálculo de probabilidad de default (PD), «include» Transformación a puntaje crediticio (Score)<br> • CU-3.4 Segmentar riesgo crediticio (Automático por el Sistema): «include» Evaluación de puntos de corte (cut-offs), «include» Asignación a categoría de riesgo (A, B, C, D, E) |
+| **Casos de Uso Base y Subcasos** | • CU-3.1 Aplicar filtros de política (Automático por el Sistema): «include» Validación de edad y capacidad mínima, «include» Verificación de mora vigente, «include» Control de umbral de sobreendeudamiento<br> • CU-3.2 Analizar capacidad de pago (Automático por el Sistema): «include» Cálculo de ratio cuota / ingreso, «include» Evaluación de nivel de endeudamiento, «include» Determinación de flujo de caja disponible<br> • CU-3.3 Segmentar riesgo crediticio (Automático por el Sistema): «include» Evaluación de puntos de corte (cut-offs), «include» Asignación a categoría de riesgo (A, B, C, D, E) |
 | **Prioridad** | Alta (Must) |
 
 **Descripción**
 
-Tercera etapa del flujo de valor en la cual el inicio y cálculo de toda la evaluación y del modelo de scoring es realizado de manera completamente automática por el sistema, sin que el AnalistaRiesgoCrediticio inicie ni calcule manualmente el modelo. El MotorReglasPoliticas inicia automáticamente el caso de uso CU-3.1 Aplicar filtros de política (validación de edad y capacidad mínima, verificación de mora vigente y control de umbral de sobreendeudamiento) y encadena el expediente hacia el MotorFinancieroCapacidad para ejecutar automáticamente el caso de uso CU-3.2 Analizar capacidad de pago (cálculo de ratio cuota / ingreso, evaluación de nivel de endeudamiento y determinación de flujo de caja disponible). Seguidamente, el MotorScoringLLMRAG ejecuta automáticamente el caso de uso CU-3.3 Aplicar modelo de scoring mediante el modelo LLM y RAG (inferencia automática mediante LLM y RAG, cálculo de probabilidad de default PD y transformación a puntaje crediticio Score) y transfiere el puntaje al MotorSegmentacionRiesgo, el cual ejecuta automáticamente el caso de uso CU-3.4 Segmentar riesgo crediticio (evaluación de puntos de corte cut-offs y asignación a categoría de riesgo A, B, C, D, E) y entrega el resultado final calculado al AnalistaRiesgoCrediticio.
+Tercera etapa del flujo de valor en la cual la evaluación del solicitante se ejecuta automáticamente a partir de los datos internos y externos previamente integrados y depurados. El MotorReglasPoliticas inicia el proceso mediante el caso de uso CU-3.1 Aplicar filtros de política, que comprende la validación de edad y capacidad mínima, la verificación de mora vigente y el control del umbral de sobreendeudamiento. Si el expediente supera los filtros, se continúa con el MotorFinancieroCapacidad, que ejecuta el caso de uso CU-3.2 Analizar capacidad de pago, mediante el cálculo del ratio cuota / ingreso, la evaluación del nivel de endeudamiento y la determinación del flujo de caja disponible. Finalmente, los indicadores financieros y la información validada se transfieren al MotorSegmentacionRiesgo, que ejecuta automáticamente el caso de uso CU-3.3 Segmentar riesgo crediticio, evaluando los puntos de corte (cut-offs) y asignando una categoría de riesgo (A, B, C, D o E). El resultado de la segmentación se entrega al AnalistaRiesgoCrediticio para su revisión y supervisión.
 
 **Precondiciones**
 
 - Los datos internos y externos del solicitante deben encontrarse integrados y limpios tras el CU-02.
 
-- El MotorReglasPoliticas, el MotorFinancieroCapacidad, el MotorScoringLLMRAG y el MotorSegmentacionRiesgo deben encontrarse operativos.
+- El MotorReglasPoliticas, el MotorFinancieroCapacidad y el MotorSegmentacionRiesgo deben encontrarse operativos.
 
 **Flujo Principal (Escenario de Éxito)**
 
@@ -635,8 +636,7 @@ Tercera etapa del flujo de valor en la cual el inicio y cálculo de toda la eval
 |----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **1**    | El MotorReglasPoliticas inicia y ejecuta automáticamente por el sistema el caso de uso aplicar filtros de política realizando la validación de edad y capacidad mínima, la verificación de mora vigente y el control de umbral de sobreendeudamiento y transfiere el expediente aprobado al MotorFinancieroCapacidad.  |
 | **2**    | El MotorFinancieroCapacidad ejecuta automáticamente por el sistema el caso de uso analizar capacidad de pago realizando el cálculo de ratio cuota / ingreso, la evaluación de nivel de endeudamiento y la determinación de flujo de caja disponible y envía los indicadores calculados al MotorScoringLLMRAG.          |
-| **3**    | El MotorScoringLLMRAG ejecuta automáticamente por el sistema el caso de uso aplicar modelo de scoring realizando la inferencia automática mediante LLM y RAG, el cálculo de probabilidad de default (PD) y la transformación a puntaje crediticio (Score) y transfiere el puntaje obtenido al MotorSegmentacionRiesgo. |
-| **4**    | El MotorSegmentacionRiesgo ejecuta automáticamente por el sistema el caso de uso segmentar riesgo crediticio mediante la evaluación de puntos de corte (cut-offs) y la asignación a categoría de riesgo (A, B, C, D, E) y entrega el puntaje y la calificación calculados al AnalistaRiesgoCrediticio.                 |
+| **3**    | El MotorSegmentacionRiesgo ejecuta automáticamente por el sistema el caso de uso segmentar riesgo crediticio mediante la evaluación de puntos de corte (cut-offs) y la asignación a categoría de riesgo (A, B, C, D, E) y entrega el puntaje y la calificación calculados al AnalistaRiesgoCrediticio.                 |
 
 **Postcondiciones**
 
@@ -644,7 +644,7 @@ Tercera etapa del flujo de valor en la cual el inicio y cálculo de toda la eval
 
 - El MotorFinancieroCapacidad deja calculado automáticamente el caso de uso CU-3.2 Analizar capacidad de pago (ratio cuota / ingreso, nivel de endeudamiento y flujo de caja disponible).
 
-- El MotorScoringLLMRAG deja calculado automáticamente con el modelo LLM y RAG el caso de uso CU-3.3 Aplicar modelo de scoring (PD y Score) y el MotorSegmentacionRiesgo entrega la categoría de riesgo (A, B, C, D, E) al AnalistaRiesgoCrediticio (CU-3.4).
+- El MotorSegmentacionRiesgo entrega la categoría de riesgo (A, B, C, D, E) al AnalistaRiesgoCrediticio (CU-3.3).
 
 ### CU-04: Decisión Crediticia
 
