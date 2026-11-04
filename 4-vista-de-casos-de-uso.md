@@ -2,7 +2,7 @@
 
 Los casos de uso del sistema se derivan directamente del Mapa de Capacidades y Flujo de Valor del proceso de evaluación e historial crediticio bancario, modelado en ArchiMate 3.2 (Value Stream + Capability) en 6 etapas de negocio (CU-01 a CU-06).
 
-**Figura 4.0.** Vista General: Value Stream (Fases y Subfases) + Capability (Funcionalidades) — `modelo_score_crediticio_v2.archimate`
+**Figura 4.0.** Vista General: Value Stream (Fases y Subfases) + Capability (Funcionalidades) — `modelo_score_crediticio_v3.archimate`
 
 ```mermaid
 ---
@@ -31,7 +31,7 @@ flowchart TB
     direction LR
     P1>"<div style='min-width:1059px'>&nbsp;<br/>1. Solicitud y captación<br/>&nbsp;</div>"]:::fase
     P2>"<div style='min-width:1059px'>&nbsp;<br/>2. Recolección y consolidación de datos<br/>&nbsp;</div>"]:::fase
-    P3>"<div style='min-width:1441px'>&nbsp;<br/>3. Evaluación y cálculo del score<br/>&nbsp;</div>"]:::fase
+    P3>"<div style='min-width:1059px'>&nbsp;<br/>3. Evaluación y cálculo del score<br/>&nbsp;</div>"]:::fase
     P4>"<div style='min-width:1059px'>&nbsp;<br/>4. Decisión crediticia<br/>&nbsp;</div>"]:::fase
     P5>"<div style='min-width:677px'>&nbsp;<br/>5. Formalización y desembolso<br/>&nbsp;</div>"]:::fase
     P6>"<div style='min-width:1059px'>&nbsp;<br/>6. Seguimiento y cobranza<br/>&nbsp;</div>"]:::fase
@@ -51,8 +51,7 @@ flowchart TB
     S23>"<div style='min-width:295px'>&nbsp;<br/>2.3 Integración y limpieza<br/>&nbsp;</div>"]:::sub
     S31>"<div style='min-width:295px'>&nbsp;<br/>3.1 Filtros de política (knock-out)<br/>&nbsp;</div>"]:::sub
     S32>"<div style='min-width:295px'>&nbsp;<br/>3.2 Análisis de capacidad de pago<br/>&nbsp;</div>"]:::sub
-    S33>"<div style='min-width:295px'>&nbsp;<br/>3.3 Aplicación del modelo<br/>&nbsp;</div>"]:::sub
-    S34>"<div style='min-width:295px'>&nbsp;<br/>3.4 Segmentación de riesgo<br/>&nbsp;</div>"]:::sub
+    S33>"<div style='min-width:295px'>&nbsp;<br/>3.3 Segmentación de riesgo<br/>&nbsp;</div>"]:::sub
     S41>"<div style='min-width:295px'>&nbsp;<br/>4.1 Matriz de decisión<br/>&nbsp;</div>"]:::sub
     S42>"<div style='min-width:295px'>&nbsp;<br/>4.2 Revisión manual / comité<br/>&nbsp;</div>"]:::sub
     S43>"<div style='min-width:295px'>&nbsp;<br/>4.3 Definición de condiciones<br/>&nbsp;</div>"]:::sub
@@ -69,8 +68,7 @@ flowchart TB
     S23 --> S31
     S31 --> S32
     S32 --> S33
-    S33 --> S34
-    S34 --> S41
+        S33 --> S41
     S41 --> S42
     S42 --> S43
     S43 --> S51
@@ -90,7 +88,6 @@ flowchart TB
     C31["<div style='min-width:291px'><span style='font-size:40px'>↓ &nbsp; ⇡</span></div>"]:::aux
     C32["<div style='min-width:291px'><span style='font-size:40px'>↓ &nbsp; ⇡</span></div>"]:::aux
     C33["<div style='min-width:291px'><span style='font-size:40px'>↓ &nbsp; ⇡</span></div>"]:::aux
-    C34["<div style='min-width:291px'><span style='font-size:40px'>↓ &nbsp; ⇡</span></div>"]:::aux
     C41["<div style='min-width:291px'><span style='font-size:40px'>↓ &nbsp; ⇡</span></div>"]:::aux
     C42["<div style='min-width:291px'><span style='font-size:40px'>↓ &nbsp; ⇡</span></div>"]:::aux
     C43["<div style='min-width:291px'><span style='font-size:40px'>↓ &nbsp; ⇡</span></div>"]:::aux
@@ -107,8 +104,7 @@ flowchart TB
     C23 ~~~ C31
     C31 ~~~ C32
     C32 ~~~ C33
-    C33 ~~~ C34
-    C34 ~~~ C41
+        C33 ~~~ C41
     C41 ~~~ C42
     C42 ~~~ C43
     C43 ~~~ C51
@@ -183,15 +179,7 @@ flowchart TB
       I321 --> I322
       I322 --> I323
     end
-    subgraph F33["F3.3 Ejecución del Modelo de ▟<br/>Scoring"]
-      direction TB
-      I331["<div style='min-width:257px'>✓ Inferencia por regresión ▟<br/>logística / ML</div>"]:::item
-      I332["<div style='min-width:257px'>✓ Cálculo de probabilidad de ▟<br/>default (PD)</div>"]:::item
-      I333["<div style='min-width:257px'>✓ Transformación a puntaje ▟<br/>crediticio (Score)</div>"]:::item
-      I331 --> I332
-      I332 --> I333
-    end
-    subgraph F34["F3.4 Clasificación y Rating de ▟<br/>Riesgo"]
+    subgraph F33["F3.3 Clasificación y Rating de ▟<br/>Riesgo"]
       direction TB
       I341["<div style='min-width:257px'>✓ Evaluación de puntos de ▟<br/>corte (cut-offs)</div>"]:::item
       I342["<div style='min-width:257px'>✓ Asignación a categoría de ▟<br/>riesgo (A, B, C, D, E)</div>"]:::item
@@ -271,8 +259,7 @@ flowchart TB
     F23 ~~~ F31
     F31 ~~~ F32
     F32 ~~~ F33
-    F33 ~~~ F34
-    F34 ~~~ F41
+        F33 ~~~ F41
     F41 ~~~ F42
     F42 ~~~ F43
     F43 ~~~ F51
@@ -297,7 +284,6 @@ flowchart TB
   style F31 fill:#f5dca8,stroke:#a08a5a,color:#111
   style F32 fill:#f5dca8,stroke:#a08a5a,color:#111
   style F33 fill:#f5dca8,stroke:#a08a5a,color:#111
-  style F34 fill:#f5dca8,stroke:#a08a5a,color:#111
   style F41 fill:#f5dca8,stroke:#a08a5a,color:#111
   style F42 fill:#f5dca8,stroke:#a08a5a,color:#111
   style F43 fill:#f5dca8,stroke:#a08a5a,color:#111
@@ -306,15 +292,16 @@ flowchart TB
   style F61 fill:#f5dca8,stroke:#a08a5a,color:#111
   style F62 fill:#f5dca8,stroke:#a08a5a,color:#111
   style F63 fill:#f5dca8,stroke:#a08a5a,color:#111
-  linkStyle 39,40,41,42,43,44,45,46,47,49,50,51,52,53,54,55,56,57,59,60,61,63,64,65,67,69,71,72,73 stroke:#5b4a1f,stroke-width:1.2px
 ```
+
+
 
 ## 4.1. Especificación de Casos de Uso
 | **Código** | **Caso de Uso Clave** | **Actor Principal** | **Impacto y Requisito Arquitectónico** |
 | :--- | :--- | :--- | :--- |
 | CU-01 | Solicitud y Captación | ClienteSolicitante (Cliente / Socio Solicitante), AsesorNegocios (Asesor de Negocios - Captación) | Casos base: CU-1.1 Recepción de solicitud, CU-1.2 Validación de identidad (KYC), CU-1.3 Recolección documental. Actores secundarios / motores: BDSolicitudes (Base de Datos de Solicitudes), ServicioBiometricoRegCivil (Servicio Biométrico y Registro Civil), OficialCumplimientoPLAFT (Oficial de Cumplimiento / Listas PLA-FT), RepositorioExpedienteDigital (Repositorio de Expediente Digital). |
 | CU-02 | Recolección y Consolidación de Datos | AnalistaCreditoDatos (Analista de Crédito / Datos) | Casos base: CU-2.1 Recolectar datos internos, CU-2.2 Consultar datos externos, CU-2.3 Integrar y limpiar datos (Automático por el Sistema). Actores secundarios / motores: CoreBancarioDatosInternos (Core Bancario - BD Datos Internos), BuroCentralRiesgosSBSEPS (Buró de Crédito y Central de Riesgos SB/SEPS), MotorIntegracionDatos (Motor de Integración y BD de Datos Consolidados). |
-| CU-03 | Evaluación y Cálculo del Score | AnalistaRiesgoCrediticio (Analista de Riesgo Crediticio — recibe y supervisa el resultado final calculado automáticamente por el sistema) | Casos base: CU-3.1 Aplicar filtros de política (Automático por el Sistema), CU-3.2 Analizar capacidad de pago (Automático por el Sistema), CU-3.3 Aplicar modelo de scoring (Automático por el Sistema con LLM y RAG), CU-3.4 Segmentar riesgo crediticio (Automático por el Sistema). Actores secundarios / motores: MotorReglasPoliticas (Motor de Reglas y BD de Políticas), MotorFinancieroCapacidad (Motor Financiero y BD de Capacidad de Pago), MotorScoringLLMRAG (Motor de Scoring Automático con LLM y RAG), MotorSegmentacionRiesgo (Motor de Segmentación y BD de Calificaciones de Riesgo). |
+| CU-03 | Evaluación y Cálculo del Score | AnalistaRiesgoCrediticio (Analista de Riesgo Crediticio — recibe y supervisa el resultado final calculado automáticamente por el sistema) | Casos base: CU-3.1 Aplicar filtros de política (Automático por el Sistema), CU-3.2 Analizar capacidad de pago (Automático por el Sistema), CU-3.3 Segmentar riesgo crediticio (Automático por el Sistema). Actores secundarios / motores: MotorReglasPoliticas (Motor de Reglas y BD de Políticas), MotorFinancieroCapacidad (Motor Financiero y BD de Capacidad de Pago), MotorScoringLLMRAG (Motor de Scoring Automático con LLM y RAG), MotorSegmentacionRiesgo (Motor de Segmentación y BD de Calificaciones de Riesgo). |
 | CU-04 | Decisión Crediticia | AnalistaCredito (Analista de Crédito), ComiteCredito (Comité de Crédito / Jefe de Crédito) | Casos base: CU-4.1 Evaluar en matriz de decisión (Automático por el Sistema), CU-4.2 Realizar revisión manual / comité, CU-4.3 Definir condiciones crediticias. Actores secundarios / motores: MotorMatrizDecisionBDDictamenes (Motor de Matriz de Decisión - BD Dictámenes), BDResolucionesActasComite (BD de Resoluciones y Actas de Comité), BDTarifarioCondiciones (BD de Tarifario y Condiciones Crediticias). |
 | CU-05 | Formalización y Desembolso | ClienteSolicitante (Cliente / Socio Solicitante), OficialOperaciones (Oficial de Operaciones / Tesorería) | Casos base: CU-5.1 Gestionar aceptación del cliente, CU-5.2 Ejecutar desembolso del crédito. Actores secundarios / motores: SistemaContratosBDGarantias (Sistema de Contratos y BD de Garantías Legales), CoreBancarioCuentasCartera (Core Bancario - BD Cuentas y Cartera Activa). |
 | CU-06 | Seguimiento y Cobranza | AnalistaCarteraRiesgos (Analista de Cartera y Riesgos), GestorCobranza (Gestor de Cobranza) | Casos base: CU-6.1 Monitorear cartera activa (Automático por el Sistema), CU-6.2 Ejecutar gestión de cobranza, CU-6.3 Calcular provisiones contables (Automático por el Sistema). Actores secundarios / motores: BDMonitoreoCarteraAlertas (BD de Monitoreo de Cartera y Motor de Alertas), SistemaCobranzaClienteDeudor (Cliente / Socio Deudor y Sistema de Cobranza), SistemaContableBDProvisiones (Sistema Contable y BD de Provisiones). |
