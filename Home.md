@@ -18,7 +18,8 @@ Andrés | Arquitecto de Software Principal & Líder Técnico (Antera Labs)
 
 
 <hr>
-<p><a href="https://claude.ai/chat/1-Introduccion">1. Introducción →</a></p></body></html> Documento de Arquitectura de Software (SAD)
+<p><a href="https://claude.ai/chat/1-Introduccion">1. Introducción →</a></p></body></html> 
+<h1>**Documento de Arquitectura de Software (SAD)**<\h1>
 
 **Proyecto**: Sistema de Scoring de Crédito Basado en Analítica Predictiva y Variables Alternativas  
 **Cliente / Empresa**: Cooperativa de Ahorro y Crédito Padre Julián Lorente  
