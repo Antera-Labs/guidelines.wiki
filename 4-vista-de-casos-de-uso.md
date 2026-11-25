@@ -959,7 +959,7 @@ flowchart LR
 | :--- | :--- |
 | **ID del Caso de Uso** | CU-06 |
 | **Límite del Sistema** | CU-06 — Sistema de Seguimiento, Cobranza y Previsiones — Etapa 6: Seguimiento y Cobranza |
-| **Actor Principal** | AnalistaCarteraRiesgos (Analista de Cartera y Riesgos — asesores de cartera), GestorCobranza (Gestor de Cobranza / Personal de Campo) |
+| **Actor Principal** | AnalistaCarteraRiesgos (Analista de Cartera y Riesgos (asesores de cartera)), GestorCobranza (Gestor de Cobranza / Personal de Campo) |
 | **Actor Secundario / Motores del Sistema** | BDMonitoreoCarteraMotorAlertas (BD de Monitoreo de Cartera y Motor de Alertas), SocioDeudorSistemaCobranza (Socio Deudor y Sistema de Cobranza), SistemaContableProvisionesScore (Sistema Contable, BD de Provisiones y Score Crediticio) |
 | **Casos de Uso Base y Subcasos** | • CU-6.1 Descargar y monitorear cartera: «include» Descarga diaria de cartera, «include» Filtrado por asesor, riesgo y días de mora, «include» Emisión de alertas y notificaciones de cobranza<br> • CU-6.2 Gestionar cobranza y visitas: «include» Notificación presencial en domicilio (mora ~4 meses), «extend» Evaluación de renovaciones / reestructuración por incapacidad de pago, «extend» Gestión de recaudo y cobranza extrajudicial / judicial<br> • CU-6.3 Calcular previsiones y reportes diarios (Automático por el Sistema): «include» Cálculo automatizado de previsiones, «include» Reportes diarios de gestión y pérdida esperada, «include» Retroalimentación de mora y renovaciones al score |
 | **Prioridad** | Alta (Must) |
