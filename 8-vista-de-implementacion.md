@@ -40,6 +40,8 @@ El siguiente diagrama representa la interacción estática y de integración ent
 
 <img width="3840" height="600" alt="diagrama_vista_implementacion_EAI_PJL_4K" src="https://github.com/user-attachments/assets/02dd1567-0e5f-4163-b3c6-9d5b80200ce0" />
 <br>
+<br>
+<br>
 
 **Interpretación del flujo de interacción en el diagrama de componentes**
 
