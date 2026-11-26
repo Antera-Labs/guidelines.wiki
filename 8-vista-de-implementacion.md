@@ -38,7 +38,7 @@ El siguiente diagrama representa la interacción estática y de integración ent
 
 **Figura 8.1.** Diagrama de Componentes de Desarrollo bajo Arquitectura EAI y System-Monorepo (Nube Privada IaaS Cooperativa PJL, Oracle DB de Listas y Cache Redis Opcional)
 
-<img width="3840" height="800" alt="diagrama_vista_implementacion_EAI_PJL_4K" src="https://github.com/user-attachments/assets/1776fd5b-fc40-4082-94b2-86bcb0e0735f" />
+<img width="3840" height="800" alt="diagrama_vista_implementacion_EAI_PJL_4K" src="https://github.com/user-attachments/assets/02dd1567-0e5f-4163-b3c6-9d5b80200ce0" />
 
 **Interpretación del flujo de interacción en el diagrama de componentes**
 
