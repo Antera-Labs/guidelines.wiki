@@ -32,37 +32,6 @@ Cada capa del System-Monorepo agrupa componentes con responsabilidades arquitect
 | **6. Compartidos** (`/shared`) | • Contratos OpenAPI / WS<br>• DTOs Transversales y Entidades de Seguridad<br>• Utilidades de Cifrado, Validación y Manejo de Errores | • Biblioteca JVM `shared-core-security.jar` (Groovy/Java)<br>• Paquete NPM interno `@pjl/shared-contracts` (TypeScript para Angular y React Native)<br>• Especificaciones `openapi-v1.yaml` | Evitar duplicación de código y divergencia de contratos entre Presentación, Negocio y Plataforma, centralizando DTOs, entidades de seguridad (Usuario, Rol, ConsentimientoLOPDP) y códigos de error. |
 | **7. DevOps** (`/.github` y `/devops`) | • Pipelines CI/CD DevSecOps<br>• Análisis Estático (SonarQube) y Pruebas Automatizadas<br>• Registro de Artefactos y Despliegue en Nube Privada IaaS | • Workflows YAML (`.github/workflows/ci-cd.yml`)<br>• Reportes de calidad/seguridad (SAST/DAST, cobertura)<br>• Scripts de release y rollback automatizado a IaaS | Automatizar compilación, pruebas unitarias/integración, verificación de reglas de seguridad/LOPDP y promoción controlada de artefactos físicos hacia los entornos de QA y producción en la Nube Privada IaaS. |
 
-### Estructura del Repositorio
-
-Árbol de referencia del System-Monorepo construido con las rutas y artefactos citados en las secciones 8.2 y 8.5:
-
-```text
-/
-├── .github/
-│   └── workflows/
-│       └── ci-cd.yml                 # 7. DevOps · Pipeline CI/CD DevSecOps (SonarQube, SAST/DAST, LOPDP)
-├── devops/                           # 7. DevOps · Registro de artefactos, scripts de release y rollback a IaaS
-├── apps/                             # 1. Presentación
-│   ├── web/                          #    Portal Web SPA en Angular (gestión interna, comité y cobranza)
-│   └── mobile/                       #    App Móvil Socios en React Native (.apk / .ipa)
-├── services/                         # 2. Negocio
-│   ├── backend-groovy/               #    Controladores REST, servicios, DTOs y schedulers (.jar / .war)
-│   ├── ml-scoring-engine/            #    Motor ML Scoring & RAG en Python (XGBoost / Scikit-Learn)
-│   └── orchestration-bpmn/           #    Definiciones .bpmn de las 6 etapas (aprobación y cobranza)
-├── platform/                         # 3. Plataforma
-│   ├── api-manager-ws/               #    Políticas de API Manager, WAF y Guardrail LOPDP
-│   ├── esb-integrations/             #    Adaptadores App Core, Buró AVAL, Registro Civil, PLA/FT y SB/SEPS
-│   └── message-queue/                #    Tópicos/colas («DatosConsolidados», notificaciones de cobranza)
-├── infra/                            # 4. Infraestructura
-│   └── containers/                   #    Dockerfiles, Docker Compose / Kubernetes YAML, IaC Terraform/Ansible
-├── database/                         # 5. Datos
-│   └── oracle-listas/                #    Scripts DDL/DML .sql (LST_SOCIOS, LST_CARTERA_ACTIVA, LST_MORA_4M)
-└── shared/                           # 6. Compartidos
-    ├── common-dtos-utils/            #    DTOs transversales, utilidades de cifrado, validación y errores
-    ├── security-entities/            #    Usuario, Rol, ConsentimientoLOPDP (shared-core-security.jar)
-    └── contracts/                    #    openapi-v1.yaml y paquete NPM @pjl/shared-contracts
-```
-
 ## 8.3. Diagrama de Componentes de Desarrollo e Interpretación (Arquitectura EAI)
 
 El siguiente diagrama representa la interacción estática y de integración entre los componentes del System-Monorepo bajo el patrón Enterprise Application Integration (EAI). Ubica tanto los servicios base de la cooperativa (LDAP/AD, Core Bancario App Core y Fuentes Externas) como la gestión de Web Services (WS) dentro de la Nube Privada IaaS, conecta la persistencia principal a la Base de Datos Oracle de Listas y delimita con borde punteado el componente opcional de caché (Redis).
