@@ -38,7 +38,8 @@ El siguiente diagrama representa la interacción estática y de integración ent
 
 **Figura 8.1.** Diagrama de Componentes de Desarrollo bajo Arquitectura EAI y System-Monorepo (Nube Privada IaaS Cooperativa PJL, Oracle DB de Listas y Cache Redis Opcional)
 
-<img width="3840" height="500" alt="diagrama_vista_implementacion_EAI_PJL_4K" src="https://github.com/user-attachments/assets/02dd1567-0e5f-4163-b3c6-9d5b80200ce0" />
+<img width="3840" height="600" alt="diagrama_vista_implementacion_EAI_PJL_4K" src="https://github.com/user-attachments/assets/02dd1567-0e5f-4163-b3c6-9d5b80200ce0" />
+<br>
 
 **Interpretación del flujo de interacción en el diagrama de componentes**
 
@@ -57,28 +58,3 @@ En correspondencia con el modelo de referencia Enterprise Application Integratio
 | **Reverse Proxy / Balancer** | 4. Infraestructura / 3. Plataforma (Firewall) | Actúa como firewall perimetral primario que restringe el acceso desde Internet e intranet hacia la subred privada IaaS donde reside el middleware. Provee balanceo de carga entre instancias de Web Services (WS) y componentes legados no contenerizados. |
 | **Identity Server** | 3. Plataforma (Seguridad) | Implementa el inicio de sesión único (SSO / SAML2 / OAuth2 / JWT). Gestiona políticas de acceso, integra el directorio de usuarios (LDAP / Active Directory en la Nube Privada de la cooperativa) y aplica control de acceso basado en roles (RBAC). |
 | **Front-end / Single Page App (Angular y React Native)** | 1. Presentación | Ofrece las interfaces desacopladas para la cooperativa: Portal Web SPA en Angular (gestión interna, comité y cobranza) y App Móvil en React Native (socios). Consumen únicamente APIs/WS estandarizados en HTTPS/JSON. |
-| **API Manager (WS en Nube Privada IaaS)** | 3. Plataforma (Seguridad / Gobierno WS) | Autentica y autoriza cada solicitud de API desde cualquier cliente o dispositivo. Centraliza el registro de auditoría (LOPDP), el ciclo de vida, documentación y mocking de los Web Services (WS), caché de nivel API y estandarización de protocolos a HTTPS/JSON. |
-| **Services / Microservices (Backend Groovy + ML Scoring)** | 2. Negocio | Alojados en contenedores aislados sobre la Nube Privada IaaS con escalamiento horizontal independiente. Incluye el Backend en Groovy (controladores, servicios, DTOs y entidades de seguridad) y el motor Python de scoring XGBoost y explicabilidad RAG. |
-| **ESB y Conectores App Core** | 3. Plataforma / 2. Negocio | Bus de servicios empresariales que integra y transforma protocolos entre los microservicios de la nube IaaS, las APIs del Core Bancario (App Core en Nube Privada) y servicios externos (Buró AVAL, Registro Civil, listas PLA/FT y SB/SEPS). |
-| **Business Process Server (BPMN)** | 2. Negocio (Orquestación) | Orquesta de extremo a extremo las 6 etapas del flujo de valor crediticio (Solicitud, Consolidación, Score, Decisión/Comité, Formalización/Desembolso y Seguimiento/Cobranza), coordinando pasos automáticos y tareas humanas. |
-| **Message Queue** | 3. Plataforma (Mensajería) | Provee transporte asíncrono con entrega garantizada de mensajes (eventos «DatosConsolidados», notificaciones de cobranza y sinergia con el proyecto Chatbot PJL), protegiendo al Core Bancario y a los servicios externos frente a sobrecargas. |
-| **Data Stores (Base de Datos Oracle de Listas)** | 5. Datos (Persistencia Relacional) | Persistencia corporativa principal sobre Base de Datos Oracle de Listas conectada a Web (Angular) y Móvil (React Native), aislando las tablas transaccionales del Core Bancario y soportando flujos ETL. |
-| **Cache Server (Redis — Opcional)** | 5. Datos (Opcional / Sin NoSQL) | Componente opcional propuesto para aceleración de lecturas frecuentes o Feature Store en memoria. No es obligatorio para el despliegue inicial, ya que la cooperativa no opera actualmente una base de datos no relacional (NoSQL) y resuelve las consultas sobre Oracle de Listas. |
-| **BI / Reporting, Monitoring y Log Storage** | 5. Datos / 4. Infraestructura | Genera reportes diarios de cartera y previsiones (PD × LGD × EAD), supervisa la salud de los WS en la Nube Privada IaaS mediante agentes (Monitoring System) y preserva trazabilidad auditable y consentimientos LOPDP (Log Storage). |
-
-## 8.5. Relación de la Vista de Implementación con las Demás Vistas del Modelo 4+1 (Trazabilidad)
-
-Dentro del modelo 4+1 de Kruchten, la Vista de Implementación (Desarrollo) materializa en módulos, paquetes y artefactos físicos las decisiones definidas en las vistas de Escenarios, Lógica y Procesos, y entrega los componentes desplegables que consume la Vista Física sobre la Nube Privada de la cooperativa.
-
-**Tabla 8.3.** Trazabilidad de la Vista de Implementación con el modelo 4+1
-
-| Vista del modelo 4+1 | Elementos y decisiones que aporta | Materialización en la Vista de Implementación (System-Monorepo) |
-|---|---|---|
-| **Vista de Escenarios (+1)**<br>Casos de Uso (CU-01 a CU-06) y Mapa de Capacidades | Define las 6 etapas del flujo de valor crediticio (Solicitud, Consolidación, Score AVAL/ML, Decisión, Formalización y Seguimiento/Cobranza con notificaciones y renovaciones). | Cada caso de uso se implementa como un módulo funcional dedicado en `/apps/web` (Angular), pantallas en `/apps/mobile` (React Native) y servicios/controladores en `/services/backend-groovy`, orquestados en `/services/orchestration-bpmn`. |
-| **Vista Lógica**<br>Diagrama de Clases (DC-01..06) y Robustez (DR/ECB-01..06) | Establece los objetos Borde («boundary»), Control («control»), Entidad («entity»), Interfaces («interface») y Adaptadores del dominio crediticio. | Los «boundary» se materializan en `/apps` (Angular/React) y `/platform/api-manager-ws`; los «control» en controladores/servicios de `/services/backend-groovy` y `/services/ml-scoring-engine`; las «entity» en `/shared/common-dtos-utils` y `/database/oracle-listas`; y los adaptadores en `/platform/esb-integrations`. |
-| **Vista de Procesos**<br>Diagramas de Secuencia (SD-00 a SD-06) | Describe la interacción temporal, llamadas REST/WS (POST/PUT/PATCH), validaciones LOPDP, consultas paralelas (par), cortes knock-out (break) y cierres periódicos (loop). | Las llamadas síncronas se implementan mediante endpoints REST en `/services/backend-groovy` gobernados por `/platform/api-manager-ws`; las validaciones de privacidad en Guardrail LOPDP (`/platform` y `/shared/security-entities`); y los eventos asíncronos/cierres diarios en `/platform/message-queue` y schedulers del backend. |
-| **Vista Física (Despliegue)**<br>Topología en Nube Privada IaaS | Determina los nodos virtuales y segmentos de red dentro de la Nube Privada de la cooperativa donde se ejecutan App Core, LDAP/AD, Base de Datos Oracle de Listas y los Web Services (WS). | Los artefactos físicos construidos en `/devops` (`.jar` Groovy, contenedores ML, bundles SPA Angular, `.apk`/`.ipa` React Native, manifiestos `/infra/containers` y scripts `/database/oracle-listas`) se despliegan en los segmentos de la Nube Privada IaaS (manteniendo Redis como opción no obligatoria). |
-
----
-
-[← 7. Vista de Procesos](7-vista-de-procesos) · [Inicio](Home) · [9. Vista de Despliegue →](9-vista-de-despliegue)
