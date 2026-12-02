@@ -1,34 +1,23 @@
 # 1. INTRODUCCIÓN
 
 ## 1.1. Propósito
-Este Documento de Arquitectura de Software define la estructura, componentes y reglas operativas del **Sistema de Scoring de Crédito Basado en Analítica Predictiva y Variables Alternativas**, desarrollado para la Cooperativa de Ahorro y Crédito Padre Julián Lorente. Su propósito es establecer una guía técnica y funcional formal para directivos, áreas de riesgo crediticio, operaciones y tecnología, fundamentando el diseño en estándares internacionales de arquitectura, calidad de datos e inteligencia artificial para garantizar un otorgamiento de crédito ágil, confiable y auditable.
+Este Documento de Arquitectura de Software (SAD) proporciona una visión integral, rigurosa y formal de la estructura del sistema de Scoring de Crédito para la Cooperativa de Ahorro y Crédito Padre Julián Lorente. Utiliza el Modelo de 4+1 Vistas de Philippe Kruchten y cumple estrictamente con el estándar internacional ISO/IEC/IEEE 42010:2022. Su objetivo es transmitir las decisiones arquitectónicas significativas a las partes interesadas (docente evaluador, directivos de la cooperativa, analistas de crédito y equipo de desarrollo), garantizando la trazabilidad entre los requisitos de negocio y la implementación en software.
 
-## 1.2. Alcance y Objetivos de Negocio
-El sistema abarca la modernización y automatización integral del proceso de evaluación crediticia para créditos de consumo y microcréditos de la cooperativa. Su implementación persigue el siguiente **Objetivo General**:
+## 1.2. Alcance
+El sistema abarca la automatización inteligente del proceso de evaluación de riesgo crediticio para créditos de consumo y microcréditos. Integra la ingesta de información proveniente de burós tradicionales con variables alternativas locales (comportamiento transaccional, estabilidad de actividad comercial y patrones socioeconómicos regionales del sur del Ecuador). Incluye la clasificación de riesgo en tiempo real, la emisión de dictámenes automáticos (Aprobado, Rechazado o Sujeto a Verificación), la recomendación de límites crediticios y una interfaz de explicabilidad agéntica para el analista humano, todo operando bajo el estricto cumplimiento de la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador.
 
-> **Objetivo General:**  
-> Optimizar la evaluación de riesgo y reducir el tiempo de respuesta en la colocación de créditos en un **40 %**, manteniendo o mejorando la calidad de la cartera de la cooperativa.
-
-Para alcanzar esta meta, el alcance de la solución se estructura en cinco líneas de acción operativas, justificadas bajo estándares internacionales:
-* **Integración y calidad de datos (ISO/IEC 25012):** Combina la información histórica del buró de crédito tradicional con variables alternativas locales (comportamiento transaccional en la cooperativa, estabilidad de la actividad económica y patrones socioeconómicos regionales del sur del Ecuador), asegurando exactitud, consistencia y completitud en las fuentes de datos.
-* **Clasificación y gobernanza del modelo analítico (ISO/IEC 42001):** Evalúa el perfil del solicitante y calcula su probabilidad de incumplimiento en tiempo real mediante modelos predictivos gobernados, transparentes y auditables, mitigando riesgos de sesgo o discriminación en la evaluación.
-* **Emisión de dictamen automático:** Genera un veredicto estructurado e inmediato (**Aprobado**, **Rechazado** o **Sujeto a Verificación**) para agilizar la toma de decisiones en ventanilla y canales digitales.
-* **Personalización de condiciones comerciales:** Recomienda cupos máximos, plazos sugeridos y tasas de interés ajustadas al perfil de riesgo específico de cada socio.
-* **Cumplimiento legal y privacidad:** Garantiza la seguridad de la información, el registro del consentimiento informado y la custodia de datos bajo la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador.
-
-## 1.3. Referencias Normativas y Estándares
-| **#** | **Documento / Estándar** | **Resumen de Contenidos y Justificación en el Sistema de Scoring** |
+## 1.3. Referencias
+| **#** | **Documento / Estándar** | **Resumen de Contenidos y Relevancia** |
 | :--- | :--- | :--- |
-| [REF1] | **ISO/IEC 42001:2023** *(Artificial Intelligence Management System - AIMS)* | **Estándar para el Modelo de Scoring e IA:** Establece los requisitos para el desarrollo, despliegue y monitoreo responsable de sistemas basados en IA y Machine Learning. Justifica la explicabilidad del score, la trazabilidad del cálculo predictivo (PD) y el control de sesgos algorítmicos en el otorgamiento de crédito. |
-| [REF2] | **ISO/IEC 25012:2008** *(Software Engineering — Data Quality Model)* | **Estándar para la Calidad de Datos del Scoring:** Define las características de calidad de los datos (exactitud, completitud, credibilidad y consistencia). Justifica la limpieza, depuración e imputación en la consolidación de variables alternativas y fuentes de buró tradicional. |
-| [REF3] | **Ley Orgánica de Protección de Datos Personales (LOPDP)** | Marco legal del Ecuador para la custodia, consentimiento previo y tratamiento lícito de los datos personales y crediticios de los socios. |
-| [REF4] | **Normativa de Riesgo Crediticio (SEPS)** | Resoluciones de la Superintendencia de Economía Popular y Solidaria para la calificación de cartera, segmentación de riesgo (A–E) y cálculo de provisiones. |
-| [REF5] | **ISO/IEC/IEEE 42010:2022** *(Systems and software engineering — Architecture description)* | Marco metodológico internacional para la especificación formal, rigor y trazabilidad de la descripción arquitectónica del software. |
-| [REF6] | **ISO/IEC 25010:2011** *(Systems and software Quality Requirements and Evaluation - SQuaRE)* | Modelo de evaluación de calidad de producto de software, orientando las metas de eficiencia de desempeño, seguridad, mantenibilidad y fiabilidad. |
-| [REF7] | **OWASP Top 10 Web (2021) / Mobile (2024)** | Directrices de ciberseguridad para la protección de interfaces web, apps móviles y APIs REST frente a vulnerabilidades e intercepciones. |
+| [REF1] | ISO/IEC/IEEE 42010:2022 | Estándar internacional para la especificación y organización de Descripciones Arquitectónicas. |
+| [REF2] | ISO/IEC 25010:2011 (SQuaRE) | Modelo de calidad del producto de software (Seguridad, Eficiencia, Mantenibilidad, Usabilidad). |
+| [REF3] | Ley Orgánica de Protección de Datos Personales (LOPDP) | Marco legal del Ecuador para la custodia, consentimiento y tratamiento de datos personales. |
+| [REF4] | Microsoft Application Architecture Guide v2 | Directrices para la separación estricta entre capas lógicas (Layers) y físicas (Tiers). |
+| [REF5] | Ulrich Business Capability Method | Metodología ágil para la elicitación de requisitos basada en el mapa de capacidades del negocio. |
+| [REF6] | OWASP Top 10 Web (2021) / Mobile (2024) | Estándar de seguridad para la mitigación de riesgos en aplicaciones web y móviles. |
 
 ## 1.4. Visión General del Contenido del Documento
-El documento detalla en primer lugar la organización en capas del sistema (presentación, negocio y datos), seguida de las metas arquitectónicas derivadas de las metas de la cooperativa y de los estándares **ISO/IEC 42001** e **ISO/IEC 25012**. Posteriormente, aborda la **Vista de Casos de Uso** estructurada en las 6 etapas reales del historial crediticio bancario (desde la captación hasta el seguimiento de cartera) y la **Vista Lógica**, que traduce estas capacidades en entidades, métodos de cálculo analítico y adaptadores de datos compatibles con el Core Bancario de la institución.
+A continuación, el documento detalla la representación arquitectónica, los objetivos y restricciones, la especificación de casos de uso significativos y la descomposición del sistema a través de las 4+1 Vistas de Kruchten (Lógica, Procesos, Implementación, Despliegue y Casos de Uso). Posteriormente, aborda la Vista de Datos, la evaluación de atributos de calidad basados en el estándar ISO 25010 y las medidas de seguridad transversales bajo las directrices OWASP Web y Mobile.
 
 
 ---
