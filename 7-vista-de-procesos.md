@@ -290,8 +290,7 @@ Flujo completamente automático. Participan AnalistaRiesgoCrediticio, InterfazAn
 - **CU-3.3 Aplicar modelo de scoring:** AplicacionModeloScoring obtiene el feature vector de variables alternativas del Feature Store, infiere con LLM y RAG, calcula la probabilidad de default (PD) y la transforma a Score (0–1000) mediante `ejecutarScoringAutomaticoLLMYRAG(indicadores, featureVector)` en el MotorScoringLLMRAG. La explicación con referencia a la política (RAG) acompaña al Score.
 - **CU-3.4 Segmentar riesgo crediticio (F3.3):** SegmentacionRiesgoCrediticio evalúa los puntos de corte (cut-offs) sobre el score, asigna la categoría de riesgo A–E y el MotorSegmentacionRiesgo persiste la calificación. El analista recibe el JSON con score, categoría y explicabilidad, que habilita SD-04.
 
-**Figura 7.3.** SD-03: Etapa 3 — Evaluación y cálculo del score (automático)
-
+**Figura 7.3.** SD-03: Etapa 3 — Evaluación y cálculo del score
 ```mermaid
 sequenceDiagram
     autonumber
