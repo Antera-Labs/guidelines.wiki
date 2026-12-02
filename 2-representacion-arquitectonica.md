@@ -1,11 +1,16 @@
 # 2. REPRESENTACIÓN ARQUITECTÓNICA
-La arquitectura del sistema sigue un enfoque modular, multicapa y desacoplado, diseñado para soportar analítica predictiva e integración agéntica de IA. Se organiza bajo el patrón Borde-Control-Entidad (BCE) e integra los arquetipos de diseño del Microsoft Application Architecture Guide v2:
-* **Capa de Presentación (Objetos Borde / Boundary)**: Clientes independientes adaptados a su entorno (App Móvil en Flutter, Portal Web en Next.js y Dashboard Analítico UAT en Streamlit).
-* **Capa de Negocio y Analítica (Objetos Control / Control)**: Microservicios asíncronos en FastAPI, Motor de ML (Scikit-Learn/XGBoost) y Servidores del Model Context Protocol (MCP) para la Malla Agéntica.
-* **Capa de Persistencia y Datos (Objetos Entidad / Entity)**: Esquema híbrido compuesto por PostgreSQL (ACID), Redis (Feature Store en memoria para variables alternativas) y Qdrant (Base Vectorial RAG).
-* **Capa de Infraestructura y Despliegue**: Empaquetamiento inmutable en Contenedores Docker con despliegue físico desacoplado para web y móvil.
+
+La arquitectura del sistema sigue un enfoque modular, multicapa y desacoplado, organizado como un **System-Monorepo de 7 capas** que se despliega en la **Nube Privada IaaS** de la cooperativa. Está diseñada para soportar analítica predictiva con explicabilidad (RAG) y una integración controlada con el Core Bancario. Se organiza bajo el patrón Borde-Control-Entidad (BCE) e integra los arquetipos de diseño del Microsoft Application Architecture Guide v2:
+
+* **Capa de Presentación (Objetos Borde / Boundary):** Clientes independientes adaptados a su entorno: App Móvil de Socios en **React Native** (`.apk`/`.ipa`) y Portal Web SPA en **Angular**, con módulos *lazy-loaded* por etapa (CU-01 a CU-06). Ambos clientes usan Guards RBAC e Interceptores JWT y consumen únicamente Web Services en HTTPS/JSON, sin lógica transaccional crítica.
+* **Capa de Negocio y Analítica (Objetos Control / Control):** Backend Principal en **Groovy sobre JVM** (controladores REST, servicios y DTOs) con las reglas crediticias, los filtros knock-out y el cálculo de capacidad de pago. Incluye un **Motor de ML Scoring y RAG en Python** (Scikit-Learn/XGBoost) que calcula la PD y el Score (0–1000) con explicabilidad, y un **Orquestador BPMN** para las 6 etapas del flujo de valor.
+* **Capa de Plataforma y Seguridad Transversal:** Reverse Proxy con WAF, Identity Server (SSO con SAML2/OAuth2/JWT e integración LDAP/AD), API Manager para el gobierno de los Web Services y Guardrail LOPDP. La completan un **ESB** y un **Message Queue** para la mediación hacia App Core, Buró AVAL, Registro Civil y PLA/FT.
+* **Capa de Persistencia y Datos (Objetos Entidad / Entity):** **Oracle** como base relacional principal, con acceso desacoplado mediante Listas SQL controladas (`LST_SOCIOS`, `LST_CARTERA_ACTIVA`, `LST_MORA_4M`) que protegen al Core Bancario. **Redis** funciona como caché opcional, sin dependencia NoSQL, y existe un Repositorio BI / Reporting y Auditoría LOPDP (PD × LGD × EAD).
+* **Capa de Componentes Compartidos:** Contratos OpenAPI (`openapi-v1.yaml`), biblioteca JVM `shared-core-security.jar` y paquete NPM interno `@pjl/shared-contracts`. Esta capa centraliza los DTOs, las entidades de seguridad y los códigos de error.
+* **Capa de Infraestructura y Despliegue:** Nube Privada IaaS aprovisionada con Terraform/Ansible y contenedores Docker orquestados con Docker Compose / Kubernetes para escalar horizontalmente. Cuenta con monitoreo APM y Log Storage, y con despliegue físico desacoplado para web y móvil.
+* **Capa DevOps (CI/CD DevSecOps):** Pipelines automatizados (`.github/workflows/ci-cd.yml`) con análisis estático en SonarQube, pruebas SAST/DAST, pruebas unitarias y de integración, verificación de LOPDP y release/rollback automatizado hacia QA y producción.
 
 
 ---
 
-[← 1. Introducción](1-introduccion) · [Inicio](Home) · [3. Objetivos y Restricciones →](3-objetivos-y-restricciones)
+[[← 1. Introducción](https://claude.ai/chat/1-introduccion)](1-introduccion) · [[Inicio](https://claude.ai/chat/Home)](Home) · [[3. Objetivos y Restricciones →](https://claude.ai/chat/3-objetivos-y-restricciones)](3-objetivos-y-restricciones)
