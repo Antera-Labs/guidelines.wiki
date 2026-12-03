@@ -1,40 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>8. VISTA DE IMPLEMENTACIÓN</h1>
-<h2>8.1. Visión General y Organización en System-Monorepo Estratificado</h2>
-<p>Para garantizar cohesión funcional, gobernabilidad técnica y despliegues seguros sin acoplamiento indebido con el núcleo bancario, el software se organiza mediante una estrategia de <strong>System-Monorepo estratificado en 7 capas</strong>:</p>
-<ol>
-<li>Presentación</li>
-<li>Negocio</li>
-<li>Plataforma</li>
-<li>Infraestructura</li>
-<li>Datos</li>
-<li>Compartidos</li>
-<li>DevOps</li>
-</ol>
-<p>Esta estructura articula los canales móviles (<strong>React Native</strong>) y web (<strong>Angular</strong>), el backend corporativo (<strong>Groovy</strong>), el consumo de APIs del Core Bancario (<strong>App Core</strong>) alojado en la Nube Privada de la cooperativa, el acceso desacoplado a la <strong>Base de Datos Oracle de Listas</strong> y la gestión centralizada de Web Services (WS) sobre la <strong>Nube Privada IaaS</strong> bajo el patrón <strong>Enterprise Application Integration (EAI)</strong>.</p>
-<blockquote>
-<p><strong>Nota:</strong> dado que la cooperativa opera exclusivamente con persistencia relacional (Oracle) y no maneja una base de datos no relacional (NoSQL), el componente de caché en memoria (<strong>Redis</strong>) se contempla estrictamente como un <strong>módulo opcional de evolución</strong>.</p>
-</blockquote>
-<h2>8.2. Análisis de las 7 Capas del System-Monorepo: Componentes, Artefactos Físicos y Responsabilidades</h2>
-<p>Cada capa del System-Monorepo agrupa componentes con responsabilidades arquitectónicas específicas y produce artefactos físicos independientes que se ensamblan y despliegan de forma controlada dentro de la Nube Privada IaaS de la cooperativa.</p>
-<p><strong>Tabla 8.1.</strong> Capas del System-Monorepo</p>
-
-Capa del System-Monorepo | Componentes lógicos y tecnológicos | Artefactos físicos generados | Responsabilidad arquitectónica
--- | -- | -- | --
-1. Presentación (/apps) | • App Móvil Socios (React Native)• Portal Web SPA (Angular)• Guards RBAC e Interceptores JWT | • Paquetes nativos .apk (Android) y .ipa (iOS)• Bundle estático SPA Angular (dist/: HTML, JS, CSS)• Módulos lazy-loaded por etapa (CU-01..CU-06) | Capturar solicitudes, presentar resultados de score/dictamen, gestionar bandeja de comité y cobranza, y consumir exclusivamente WS estandarizados en HTTPS/JSON sin contener lógica transaccional crítica.
-2. Negocio (/services) | • Backend Principal en Groovy (Controladores REST, Servicios, DTOs)• Motor ML Scoring & RAG (Python: XGBoost / Scikit-Learn)• Orquestador BPMN (6 Etapas) | • Artefactos ejecutables .jar / .war (JVM Groovy)• Imágenes OCI/Docker del motor ML Scoring• Definiciones .bpmn de flujos de aprobación y cobranza | Implementar las reglas crediticias, filtros knock-out, capacidad de pago, validación de DTOs, cálculo de PD/Score (0–1000) con explicabilidad RAG, y orquestar las 6 etapas del flujo de valor.
-3. Plataforma (/platform) | • Reverse Proxy / Balanceador (WAF)• Identity Server (SSO, SAML2/OAuth2/JWT + LDAP/AD en Nube Privada)• API Manager (WS IaaS) y Guardrail LOPDP• ESB (App Core, Buró AVAL, Reg. Civil, PLA/FT) y Message Queue | • Políticas XML/YAML de API Manager y WAF• Configuraciones de Realms/Roles SSO e integración LDAP• Flujos de mediación ESB y tópicos/colas de mensajería | Proveer seguridad transversal (autenticación, RBAC, cifrado y consentimiento LOPDP), gobierno de Web Services (WS), mediación de protocolos hacia las APIs del Core Bancario (App Core) y desacoplamiento asíncrono.
-4. Infraestructura (/infra) | • Nube Privada IaaS (Nodos, Subredes y Servicios Cooperativa)• Orquestación de Contenedores• Agentes de Monitoreo (Monitoring System) y Log Storage | • Manifiestos Dockerfiles, Docker Compose / Kubernetes YAML• Plantillas IaC (Terraform/Ansible para Nube Privada IaaS)• Configuraciones de agentes APM y recolectores de logs | Aprovisionar, aislar y escalar horizontalmente los entornos de ejecución de los WS en la Nube Privada IaaS, asegurando alta disponibilidad, segmentación de red privada y trazabilidad operativa.
-5. Datos (/database) | • Base de Datos Oracle de Listas (Persistencia Relacional Principal)• Cache Server Redis [Opcional — sin BD NoSQL actual en PJL]• Repositorio BI / Reporting y Auditoría LOPDP | • Scripts DDL/DML .sql de Listas Oracle (LST_SOCIOS, LST_CARTERA_ACTIVA, LST_MORA_4M)• Modelos de reportes diarios y previsiones (PD × LGD × EAD)• Esquemas opcionales de caché Redis | Garantizar persistencia relacional íntegra y acceso desacoplado de Web y Móvil a Oracle mediante Listas SQL controladas (protegiendo el Core Bancario) y cumplimiento auditable de la LOPDP. Redis queda opcional sin imponer dependencia NoSQL.
-6. Compartidos (/shared) | • Contratos OpenAPI / WS• DTOs Transversales y Entidades de Seguridad• Utilidades de Cifrado, Validación y Manejo de Errores | • Biblioteca JVM shared-core-security.jar (Groovy/Java)• Paquete NPM interno @pjl/shared-contracts (TypeScript para Angular y React Native)• Especificaciones openapi-v1.yaml | Evitar duplicación de código y divergencia de contratos entre Presentación, Negocio y Plataforma, centralizando DTOs, entidades de seguridad (Usuario, Rol, ConsentimientoLOPDP) y códigos de error.
-7. DevOps (/.github y /devops) | • Pipelines CI/CD DevSecOps• Análisis Estático (SonarQube) y Pruebas Automatizadas• Registro de Artefactos y Despliegue en Nube Privada IaaS | • Workflows YAML (.github/workflows/ci-cd.yml)• Reportes de calidad/seguridad (SAST/DAST, cobertura)• Scripts de release y rollback automatizado a IaaS | Automatizar compilación, pruebas unitarias/integración, verificación de reglas de seguridad/LOPDP y promoción controlada de artefactos físicos hacia los entornos de QA y producción en la Nube Privada IaaS.
-
-
-<hr>
-<p><a href="https://github.com/Antera-Labs/guidelines/wiki/7-vista-de-procesos">← 7. Vista de Procesos</a> · <a href="https://github.com/Antera-Labs/guidelines/wiki">Inicio</a> · <a href="https://github.com/Antera-Labs/guidelines/wiki/9-vista-de-despliegue">9. Vista de Despliegue →</a></p></body></html><!--EndFragment-->
-</body>
-</html># 8. VISTA DE IMPLEMENTACIÓN
+# 8. VISTA DE IMPLEMENTACIÓN
 
 ## 8.1. Visión General y Organización en System-Monorepo Estratificado
 
@@ -121,4 +85,4 @@ Dentro del modelo 4+1 de Kruchten, la Vista de Implementación (Desarrollo) mate
 
 ---
 
-[[← 7. Vista de Procesos](https://claude.ai/chat/7-vista-de-procesos)](7-vista-de-procesos) · [[Inicio](https://claude.ai/chat/Home)](Home) · [[9. Vista de Despliegue →](https://claude.ai/chat/9-vista-de-despliegue)](9-vista-de-despliegue)
+[← 7. Vista de Procesos](7-vista-de-procesos) · [Inicio](Home) · [9. Vista de Despliegue →](9-vista-de-despliegue)
