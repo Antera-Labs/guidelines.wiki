@@ -32,7 +32,7 @@ Capa del System-Monorepo | Componentes lógicos y tecnológicos | Artefactos fí
 
 
 <hr>
-<p><a href="https://github.com/Antera-Labs/guidelines/wiki/7-vista-de-procesos">← 7. Vista de Procesos</a> · <a href="https://claude.ai/chat/Home">Inicio</a> · <a href="https://github.com/Antera-Labs/guidelines/wiki/9-vista-de-despliegue">9. Vista de Despliegue →</a></p></body></html><!--EndFragment-->
+<p><a href="https://github.com/Antera-Labs/guidelines/wiki/7-vista-de-procesos">← 7. Vista de Procesos</a> · <a href="https://github.com/Antera-Labs/guidelines/wiki">Inicio</a> · <a href="https://github.com/Antera-Labs/guidelines/wiki/9-vista-de-despliegue">9. Vista de Despliegue →</a></p></body></html><!--EndFragment-->
 </body>
 </html># 8. VISTA DE IMPLEMENTACIÓN
 
