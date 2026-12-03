@@ -13,4 +13,4 @@ La arquitectura del sistema sigue un enfoque modular, multicapa y desacoplado, o
 
 ---
 
-[[← 1. Introducción](https://github.com/Antera-Labs/guidelines/wiki/1-introduccion)](1-introduccion) · [[Inicio](/Home)](Home) · [[3. Objetivos y Restricciones →](https://github.com/Antera-Labs/guidelines/wiki/3-objetivos-y-restricciones)](3-objetivos-y-restricciones)
+[[← 1. Introducción](https://github.com/Antera-Labs/guidelines/wiki/1-introduccion)](1-introduccion) · [[Inicio](https://github.com/Antera-Labs/guidelines/wiki)](Home) · [[3. Objetivos y Restricciones →](https://github.com/Antera-Labs/guidelines/wiki/3-objetivos-y-restricciones)](3-objetivos-y-restricciones)
