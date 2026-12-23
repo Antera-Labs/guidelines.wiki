@@ -4,6 +4,7 @@
 - [2. Representación Arquitectónica](2-representacion-arquitectonica)
 - [3. Objetivos y Restricciones](3-objetivos-y-restricciones)
 - [4. Vista de Casos de Uso](4-vista-de-casos-de-uso)
+- [5. Decisiones Arquitectónicas](5-decisiones-arquitectonicas)
 - [6. Vista Lógica](6-vista-logica)
 - [7. Vista de Procesos](7-vista-de-procesos)
 - [8. Vista de Implementación](8-vista-de-implementacion)
